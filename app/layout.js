@@ -1,25 +1,15 @@
+import './globals.css';
+
 export const metadata = {
-  title: 'Lista de Nomes',
+  title: 'Marimultimidia — Em construção',
+  description:
+    'Estamos neste exato momento construindo o Marimultimidia. Um lugar na internet para quem trabalha ou se interessa sobre tecnologia e precisa consumir conteúdos com valor concreto.',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
-      <body
-        style={{
-          minHeight: '100vh',
-          margin: 0,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          fontFamily:
-            'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          backgroundColor: '#f9fafb',
-          color: '#111827',
-        }}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

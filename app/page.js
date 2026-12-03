@@ -1,31 +1,53 @@
-const names = [
-  'Mariana',
-  'Denise',
-  'Aylton',
-  'Marta',
-  'Daniel',
-  'Lara',
-  'Chico',
-];
+import ConfettiCelebration from './components/ConfettiCelebration';
+import { getContentsSummary } from './lib/contents';
+import styles from './page.module.css';
 
-export default function HomePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const { total: publishedCount } = await getContentsSummary();
+
   return (
-    <ul
-      style={{
-        listStyle: 'none',
-        padding: 0,
-        margin: 0,
-        textAlign: 'center',
-        fontSize: 'clamp(1.75rem, 4vw, 2.75rem)',
-        fontWeight: 700,
-        lineHeight: 1.8,
-        letterSpacing: '0.05em',
-        textTransform: 'uppercase',
-      }}
-    >
-      {names.map((name) => (
-        <li key={name}>{name}</li>
-      ))}
-    </ul>
+    <>
+      <ConfettiCelebration />
+
+      <main className={styles.container}>
+        <section className={styles.card}>
+          <span className={styles.badge}>
+            <span className={styles.dot} aria-hidden="true" />
+            Em construção
+          </span>
+
+          <h1 className={styles.title}>Marimultimidia</h1>
+
+          <p className={styles.description}>
+            Estamos neste exato momento construindo o Marimultimidia. Um lugar
+            na internet para quem trabalha ou se interessa sobre tecnologia e
+            precisa consumir conteúdos com valor concreto
+          </p>
+
+          <div className={styles.counterBox} aria-live="polite">
+            <span className={styles.counterValue}>{publishedCount}</span>
+            <span className={styles.counterLabel}>
+              {publishedCount === 1
+                ? 'conteúdo publicado no Marimultimidia'
+                : 'conteúdos publicados no Marimultimidia'}
+            </span>
+          </div>
+
+          <div className={styles.contactSection}>
+            <p className={styles.contactLabel}>Canal oficial de contato</p>
+            <a
+              className={styles.contactLink}
+              href="https://linktr.ee/marimultimidia/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Fale conosco
+            </a>
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
