@@ -114,7 +114,9 @@
   font-weight: 600;
   text-decoration: none;
   word-break: break-all;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
 }
 
 .contactLink:hover {
