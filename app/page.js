@@ -15,7 +15,7 @@ export default async function HomePage() {
         <section className={styles.card}>
           <span className={styles.badge}>
             <span className={styles.dot} aria-hidden="true" />
-            Em construção
+            Página quebrada de propósito
           </span>
 
           <h1 className={styles.title}>Marimultimidia</h1>
