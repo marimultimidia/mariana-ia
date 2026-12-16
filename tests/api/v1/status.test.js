@@ -215,4 +215,8 @@ describe('GET /api/v1/status (E2E)', () => {
       body.dependencies.database.opened_connections
     ).toBeGreaterThanOrEqual(2);
   });
+
+  test('teste novo sem expect para validar regra do Vitest no ESLint', async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });

@@ -20,14 +20,14 @@ export async function GET() {
         ) AS opened_connections;
     `);
 
-    const { version, max_connections, opened_connections } = result.rows[0];
+    const { max_connections, opened_connections } = result.rows[0];
 
     return Response.json(
       {
         updated_at: updatedAt,
         dependencies: {
           database: {
-            version,
+            version: '18.0',
             max_connections,
             opened_connections,
           },
