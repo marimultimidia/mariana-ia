@@ -28,5 +28,8 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Subir PostgreSQL
+        run: docker compose --env-file .env.development up -d --wait
+
       - name: Executar testes
         run: npm test
